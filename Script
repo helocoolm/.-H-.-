@@ -1,0 +1,51 @@
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local RunService = game:GetService("RunService")
+local player = Players.LocalPlayer
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "LoveThanhHaGui"
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local msg = Instance.new("TextLabel")
+msg.Parent = gui
+msg.Size = UDim2.new(0.6, 0, 0.2, 0)
+msg.Position = UDim2.new(0.2, 0, 0.4, 0)
+msg.BackgroundTransparency = 1
+msg.Text = "💖 Love You Thanh Hạ 💖"
+msg.TextColor3 = Color3.fromRGB(255, 0, 128)
+msg.TextStrokeTransparency = 0.2
+msg.Font = Enum.Font.GothamBold
+msg.TextScaled = true
+
+local tweenInfo = TweenInfo.new(1, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true)
+TweenService:Create(msg, tweenInfo, {TextStrokeTransparency = 0.5}):Play()
+
+local function createHeart()
+    local heart = Instance.new("TextLabel")
+    heart.Parent = gui
+    heart.Text = "💖"
+    heart.Font = Enum.Font.GothamBold
+    heart.TextScaled = true
+    heart.Size = UDim2.new(0.05, 0, 0.05, 0)
+    heart.Position = UDim2.new(math.random(), 0, 1, 0)
+    heart.BackgroundTransparency = 1
+    heart.TextColor3 = Color3.fromRGB(255, 0, 128)
+    
+    local tweenHeart = TweenService:Create(heart, TweenInfo.new(2 + math.random(), Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+        Position = UDim2.new(math.random(), 0, -0.1, 0),
+        TextTransparency = 1
+    })
+    
+    tweenHeart:Play()
+    
+    tweenHeart.Completed:Connect(function()
+        heart:Destroy()
+    end)
+end
+
+while true do
+    createHeart()
+    wait(0.3)
+end
